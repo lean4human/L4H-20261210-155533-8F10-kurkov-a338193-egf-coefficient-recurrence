@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Write $a(n)=n![x^n]A(x)$ for the coefficients of the exponential generating function in OEIS A338193",
+      "id": "coefficient-normalization",
+      "lean_fragment": "(n.factorial : ℚ) * PowerSeries.coeff n A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "so $a(0)=1$",
+      "id": "zero-coefficient",
+      "lean_fragment": "constantCoeff S = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A(x)\\in\\mathbb{Q}[[x]]$ have $A(0)=1$ and satisfy the formal integral equation\n$$\nA(x)=1+\\int_0^x \\frac{\\bigl(t/A(t)\\bigr)'}{\\bigl(t/A(t)^2\\bigr)'}\\,dt .\n$$\nThe primes denote formal differentiation with respect to $t$, and the integral means the formal antiderivative with zero constant term.",
+      "id": "formal-integral-equation",
+      "lean_fragment": "noncomputable def oeisA338193Primitive (S : PowerSeries ℚ) : PowerSeries ℚ :=\n  mk (fun n => if n = 0 then 0 else coeff (n - 1) S / n)\n\ndef oeisA338193IntegralEquation (S : PowerSeries ℚ) : Prop :=\n  constantCoeff S = 1 ∧\n    S = 1 + oeisA338193Primitive\n      (PowerSeries.derivative (R := ℚ) (X * S⁻¹) *\n        (PowerSeries.derivative (R := ℚ) (X * (S ^ 2)⁻¹))⁻¹)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $f:\\mathbb{N}\\times\\mathbb{N}\\to\\mathbb{N}$ by the recurrences\n$$\n\\begin{aligned}\nf(j,0)&=1 &&(j\\ge 0),\\\\",
+      "id": "recurrence-zero-column",
+      "lean_fragment": "def oeisA338193Recurrence : ℕ → ℕ → ℕ\n  | _, 0 => 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "f(0,m+1)&=f(0,m)+(m+1)f(1,m) &&(m\\ge 0),\\\\",
+      "id": "recurrence-zero-row",
+      "lean_fragment": "  | 0, m + 1 => oeisA338193Recurrence 0 m + (m + 1) * oeisA338193Recurrence 1 m",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "f(j+1,m+1)&=f(j,m+1)+(m+1)\\bigl(f(j+1,m)+f(j+2,m)\\bigr) &&(j,m\\ge 0).",
+      "id": "recurrence-positive-row",
+      "lean_fragment": "  | j + 1, m + 1 =>\n    oeisA338193Recurrence j (m + 1) +\n      (m + 1) * (oeisA338193Recurrence (j + 1) m + oeisA338193Recurrence (j + 2) m)\ntermination_by j m => (m, j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $a(n)=n![x^n]A(x)$ for the coefficients of the exponential generating function in OEIS A338193, so $a(0)=1$. Kurkov conjectured that for every integer $n\\ge 1$,\n$$\na(n)=f(0,n-1),\n$$\nwhere $A$ and the two-index recurrence $f$ are specified below.",
+      "id": "positive-coefficient-identity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℚ, oeisA338193IntegralEquation A →\n    ∀ n : ℕ, 1 ≤ n →\n      (n.factorial : ℚ) * PowerSeries.coeff n A = (oeisA338193Recurrence 0 (n - 1) : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f25214f97b01ed5b95a3c159894dc9b33a869114",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target defines the rational formal primitive and the three recurrence clauses explicitly, then asserts the identity at every positive degree for any series satisfying the source equation.",
+      "credit": "Vaclav Kotesovec supplied the integral equation in OEIS A338193. Mikhail Kurkov proposed the coefficient identity on 26 October 2024. Trureturing later proved the identity and established existence and uniqueness for the normalized formal series.",
+      "motivation": "The conjecture connects the coefficients of a series specified by formal integration with a recursion in natural numbers. It gives an integer value for each factorial-normalized coefficient.",
+      "statement": "Write $a(n)=n![x^n]A(x)$ for the coefficients of the exponential generating function in OEIS A338193, so $a(0)=1$. Kurkov conjectured that for every integer $n\\ge 1$,\n$$\na(n)=f(0,n-1),\n$$\nwhere $A$ and the two-index recurrence $f$ are specified below.",
+      "title": "Kurkov’s conjecture on the exponential generating function coefficients of OEIS A338193"
+    },
+    "zh": {
+      "contribution": "Lean 目标明确写出有理形式原函数及三条自然数递推式，断言每个满足原方程的级数在所有正整数下标都满足该恒等式。",
+      "credit": "Vaclav Kotesovec 在 OEIS A338193 中给出积分方程，Mikhail Kurkov 于 2024 年 10 月 26 日提出系数恒等式。Trureturing 后来证明恒等式，并确立归一化形式级数的存在性与唯一性。",
+      "motivation": "猜想把形式积分方程确定的级数与自然数递推联系起来，并给出每一阶经阶乘归一化的系数的整数值。",
+      "statement": "设 $a(n)=n![x^n]A(x)$ 为 OEIS A338193 的指数生成函数系数，因此 $a(0)=1$。Kurkov 猜想，对每个整数 $n\\ge 1$，都有\n$$\na(n)=f(0,n-1),\n$$\n其中 $A$ 和双下标递推函数 $f$ 由下述条件给出。",
+      "title": "Kurkov 关于 OEIS A338193 指数生成函数系数的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-155533-8F10-kurkov-a338193-egf-coefficient-recurrence",
+  "review_scope": {
+    "boundary_cases": "The normalization gives a(0)=1. At n=1 the right side uses f(0,0)=1. The recurrence assigns a full base column and a separate zero-row rule at positive columns.",
+    "correspondence": {
+      "conclusion": "Each factorial-scaled degree-n coefficient equals the natural value at recurrence row zero and column n−1, compared in the rational numbers.",
+      "correspondence": "The explicit primitive agrees with the frozen integral, and the three recurrence clauses follow from writing each positive source index as a successor. Existence and uniqueness identify the quantified series with the source series.",
+      "definitions": "The target defines coefficientwise formal integration with zero constant term and a natural-valued recurrence with base column, zero-row boundary and positive-row rule.",
+      "hypotheses": "The series has rational coefficients, constant coefficient one and satisfies the normalized integral equation. The coefficient identity ranges over natural indices at least one.",
+      "reviewer": "site-review-O5RtHL9MYeeUaeX1kEynhHogEGV_UqzWQDqN1vGC1AM",
+      "scope": "The target covers Kurkov’s full two-index recurrence identity together with the normalization that supplies degree zero. The entry’s separate asymptotic, closed form and one-dimensional recurrence are additional recorded formulas.",
+      "source_statement": "OEIS A338193 pairs Kotesovec’s generating-function equation in the entry heading with the conjecture in Kurkov’s FORMULA paragraph dated 26 October 2024."
+    },
+    "dependencies": "The inverse series are justified by their unit constant coefficients. The recurrence uses lexicographic order on column and row. The cited proof uses original_exists_unique, A_original and egf_coeff_eq_f.",
+    "domains": "The formal series and equalities are over the rationals. Both recurrence indices and its values are natural numbers, and the final comparison uses a natural-to-rational cast.",
+    "nonvacuity": "The fixed declaration original_exists_unique exhibits a normalized rational formal solution of the exact integral equation, and A_original confirms the chosen solution satisfies it.",
+    "preparer": "site-publication-f25214f97b01ed5b95a3c159894dc9b33a869114",
+    "reviewer": "site-review-O5RtHL9MYeeUaeX1kEynhHogEGV_UqzWQDqN1vGC1AM",
+    "source_sha256": "d51722d977115fc6ac78da6e7c7a617a9ad4cb389bbfb83d53ea2af2c6641591",
+    "target_digest": "91dc8d76b3cd57c70f8577b97c2313e1ba5526873ad9036587a63ef7019c632e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mikhail Kurkov"
+    ],
+    "locator": "OEIS A338193, entry heading and FORMULA, Kurkov’s conjecture dated 26 October 2024.",
+    "path": "README.md",
+    "prior_credit": "Vaclav Kotesovec authored the OEIS entry defining the generating function. Mikhail Kurkov proposed the recurrence identity on 26 October 2024. Trureturing proves the full identity in SchroderIntegralEGF.egf_coeff_eq_f and the uniqueness of the normalized formal series in original_exists_unique.",
+    "revision": "f25214f97b01ed5b95a3c159894dc9b33a869114",
+    "sha256": "d51722d977115fc6ac78da6e7c7a617a9ad4cb389bbfb83d53ea2af2c6641591"
+  },
+  "source_digest": "d51722d977115fc6ac78da6e7c7a617a9ad4cb389bbfb83d53ea2af2c6641591",
+  "sources": {
+    "README.md": {
+      "sha256": "d51722d977115fc6ac78da6e7c7a617a9ad4cb389bbfb83d53ea2af2c6641591"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\n\nnoncomputable def oeisA338193Primitive (S : PowerSeries ℚ) : PowerSeries ℚ :=\n  mk (fun n => if n = 0 then 0 else coeff (n - 1) S / n)\n\ndef oeisA338193IntegralEquation (S : PowerSeries ℚ) : Prop :=\n  constantCoeff S = 1 ∧\n    S = 1 + oeisA338193Primitive\n      (PowerSeries.derivative (R := ℚ) (X * S⁻¹) *\n        (PowerSeries.derivative (R := ℚ) (X * (S ^ 2)⁻¹))⁻¹)\n\ndef oeisA338193Recurrence : ℕ → ℕ → ℕ\n  | _, 0 => 1\n  | 0, m + 1 => oeisA338193Recurrence 0 m + (m + 1) * oeisA338193Recurrence 1 m\n  | j + 1, m + 1 =>\n    oeisA338193Recurrence j (m + 1) +\n      (m + 1) * (oeisA338193Recurrence (j + 1) m + oeisA338193Recurrence (j + 2) m)\ntermination_by j m => (m, j)\n\ndef wishpool_target_prop : Prop :=\n  ∀ A : PowerSeries ℚ, oeisA338193IntegralEquation A →\n    ∀ n : ℕ, 1 ≤ n →\n      (n.factorial : ℚ) * PowerSeries.coeff n A = (oeisA338193Recurrence 0 (n - 1) : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "91dc8d76b3cd57c70f8577b97c2313e1ba5526873ad9036587a63ef7019c632e"
+  },
+  "target_id": "proposition"
+}
