@@ -24,6 +24,30 @@
           "value": "该恒等式用自然数递推给出形式积分方程所定义的生成函数系数，并确立每一阶系数经阶乘归一化后的整数性。"
         }
       },
+      "review": {
+        "boundary_cases": "The normalization gives a(0)=1. At n=1 the right side uses f(0,0)=1. The recurrence assigns a full base column and a separate zero-row rule at positive columns.",
+        "correspondence": {
+          "conclusion": "Each factorial-scaled degree-n coefficient equals the natural value at recurrence row zero and column n−1, compared in the rational numbers.",
+          "correspondence": "The explicit primitive agrees with the frozen integral, and the three recurrence clauses follow from writing each positive source index as a successor. Existence and uniqueness identify the quantified series with the source series.",
+          "definitions": "The target defines coefficientwise formal integration with zero constant term and a natural-valued recurrence with base column, zero-row boundary and positive-row rule.",
+          "hypotheses": "The series has rational coefficients, constant coefficient one and satisfies the normalized integral equation. The coefficient identity ranges over natural indices at least one.",
+          "reviewer": "site-review-O5RtHL9MYeeUaeX1kEynhHogEGV_UqzWQDqN1vGC1AM",
+          "scope": "The target covers Kurkov’s full two-index recurrence identity together with the normalization that supplies degree zero. The entry’s separate asymptotic, closed form and one-dimensional recurrence are additional recorded formulas.",
+          "source_statement": "OEIS A338193 pairs Kotesovec’s generating-function equation in the entry heading with the conjecture in Kurkov’s FORMULA paragraph dated 26 October 2024."
+        },
+        "dependencies": "The inverse series are justified by their unit constant coefficients. The recurrence uses lexicographic order on column and row. The cited proof uses original_exists_unique, A_original and egf_coeff_eq_f.",
+        "domains": "The formal series and equalities are over the rationals. Both recurrence indices and its values are natural numbers, and the final comparison uses a natural-to-rational cast.",
+        "evidence": {
+          "audit_sha256": "fff7d7e92b98ed1bcd4f731a196c1e397d8a5d3fa5328d62d12f8b14f06f40da",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9ba891e492cd178ffb474af189af3c2def0744f80b4f749b599dba638f7b5d33"
+        },
+        "nonvacuity": "The fixed declaration original_exists_unique exhibits a normalized rational formal solution of the exact integral equation, and A_original confirms the chosen solution satisfies it.",
+        "preparer": "site-publication-f25214f97b01ed5b95a3c159894dc9b33a869114",
+        "reviewer": "site-review-O5RtHL9MYeeUaeX1kEynhHogEGV_UqzWQDqN1vGC1AM",
+        "source_sha256": "d51722d977115fc6ac78da6e7c7a617a9ad4cb389bbfb83d53ea2af2c6641591",
+        "target_digest": "91dc8d76b3cd57c70f8577b97c2313e1ba5526873ad9036587a63ef7019c632e"
+      },
       "source": {
         "authors": [
           "Mikhail Kurkov"
@@ -34,7 +58,7 @@
         "revision": "f25214f97b01ed5b95a3c159894dc9b33a869114",
         "sha256": "d51722d977115fc6ac78da6e7c7a617a9ad4cb389bbfb83d53ea2af2c6641591"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "91dc8d76b3cd57c70f8577b97c2313e1ba5526873ad9036587a63ef7019c632e"
     }
   }
