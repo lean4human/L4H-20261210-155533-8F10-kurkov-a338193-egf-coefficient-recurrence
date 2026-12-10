@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "In degree zero, zero factorial is one and the coefficient is the constant coefficient, so the normalization gives one.",
+      "clause": "coefficient-normalization",
+      "conclusion": "The factorial-scaled rational coefficient is the left side of the equality with the natural recurrence value cast into ℚ.",
+      "definitions": "PowerSeries.coeff n A extracts the ordinary formal coefficient, and multiplication by n factorial converts it to the exponential generating function coefficient.",
+      "dependencies": "Factorial is formed on natural numbers and cast into the coefficient field. The comparison uses the same rational field on both sides.",
+      "hypotheses": "The expression takes A from the rational formal series satisfying the integral equation with constant coefficient one.",
+      "nonvacuity": "The fixed declaration original_exists_unique supplies a rational formal series on which all these coefficients are defined.",
+      "quantifiers": "The coefficient notation refers to degree n of the normalized series. The target quantifies over all natural indices satisfying 1 ≤ n.",
+      "scope_and_credit": "The A338193 heading specifies the exponential generating function. Kurkov’s entry relates its coefficients to the recurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The target handles degree zero through constantCoeff, with the first use of f(0,n−1) occurring at n=1.",
+      "clause": "zero-coefficient",
+      "conclusion": "The conjunct yields the source’s a(0)=1 directly, while the universal recurrence identity applies to the positive degrees.",
+      "definitions": "The degree-zero coefficient equals the constant coefficient, and the factorial scaling in this degree multiplies by one.",
+      "dependencies": "The primitive has zero constant term by its degree-zero branch. The constant term of the right side is consequently one.",
+      "hypotheses": "The integral equation conjoins the explicit unit normalization with the formal primitive equality.",
+      "nonvacuity": "The upstream witness A_original satisfies the constant coefficient condition through its Original hypothesis.",
+      "quantifiers": "The degree-zero statement applies to every series admitted by the integral equation in the Lean target.",
+      "scope_and_credit": "The zero term appears in Kurkov’s FORMULA entry and agrees with the initial value of Kotesovec’s generating function.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree-zero primitive vanishes. For positive degree n the divisor n is a nonzero rational number.",
+      "clause": "formal-integral-equation",
+      "conclusion": "The Lean equation adds one to the primitive of the numerator derivative times the inverse of the denominator derivative.",
+      "definitions": "The primitive has degree-zero coefficient zero and positive degree n coefficient given by the degree n−1 integrand coefficient divided by n.",
+      "dependencies": "The indeterminate X represents t inside the integrand. Division of formal series is multiplication by the inverse of the denominator.",
+      "hypotheses": "The unit constant coefficient makes the series and its square invertible. The denominator derivative also has constant coefficient one.",
+      "nonvacuity": "Trureturing’s original_exists_unique establishes existence and uniqueness for the same normalized equation, and A_original identifies the chosen witness.",
+      "quantifiers": "A ranges over all rational formal power series that satisfy both conjuncts of oeisA338193IntegralEquation.",
+      "scope_and_credit": "Kotesovec supplied the integral equation in the A338193 heading. The frozen manuscript specifies its zero-constant formal primitive.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The overlap of the zero row and zero column is f(0,0)=1. The positive-column rules start one column later.",
+      "clause": "recurrence-zero-column",
+      "conclusion": "Every entry in column zero is one. This supplies the starting values for the positive columns.",
+      "definitions": "The Lean recurrence takes a natural row followed by a natural column and returns a natural value.",
+      "dependencies": "Lean’s wildcard in the first argument is the universal row argument of the source rule for column zero.",
+      "hypotheses": "The pattern with second argument zero applies to every first argument and carries the natural domain from the definition.",
+      "nonvacuity": "This clause supplies each base row directly and has no recursive calls. In particular it supplies the value used at n=1.",
+      "quantifiers": "The base column specifies f(j,0) for every natural row j, including the row indexed by zero.",
+      "scope_and_credit": "Kurkov’s FORMULA paragraph explicitly states f(n,0)=1 for n at least zero, with j used as the row name in the frozen version.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For m=0 the rule gives f(0,1)=2 from two entries in the base column, and the separately defined f(0,0) is one.",
+      "clause": "recurrence-zero-row",
+      "conclusion": "The target computes the same sum of the earlier zero-row value and m+1 times the earlier row-one value.",
+      "definitions": "The prior column m uses rows zero and one. The coefficient m+1 is the positive column index.",
+      "dependencies": "The two recursive calls decrease the column coordinate in the lexicographic termination measure, even when the row increases.",
+      "hypotheses": "The Lean pattern fixes row zero and makes the second argument a successor, corresponding to the source condition that the column is positive.",
+      "nonvacuity": "Both dependencies lie in the preceding column, so the base column and previous steps determine this rule for every positive column.",
+      "quantifiers": "The boundary rule ranges over all natural m and applies at row zero and each positive column m+1.",
+      "scope_and_credit": "The rule is the zero-row boundary in Kurkov’s paragraph with the source’s positive column replaced by m+1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The case j=0 uses the already defined zero row at column m+1. The case m=0 uses base-column values in the parentheses.",
+      "clause": "recurrence-positive-row",
+      "conclusion": "The result is the same-column value at row j plus m+1 times the sum of the two earlier-column values.",
+      "definitions": "The three recursive inputs are the preceding row in the same column and rows j+1 and j+2 in the preceding column.",
+      "dependencies": "The first call decreases the row at fixed column. Both calls in the parentheses decrease the column.",
+      "hypotheses": "The two successor patterns implement the explicit source conditions that both indices are positive.",
+      "nonvacuity": "Lexicographic recursion on the column and row computes each requested entry from smaller pairs starting from column zero.",
+      "quantifiers": "Every pair of positive source row and column indices is written uniquely as j+1 and m+1 with j,m natural.",
+      "scope_and_credit": "Kurkov’s rule for positive row and column is preserved exactly after substituting its positive indices by successors.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 the recurrence column is zero. The source’s separately stated value for n=0 follows from the normalization.",
+      "clause": "positive-coefficient-identity",
+      "conclusion": "The target proves the equality in Kurkov’s original direction, across all positive indices of the exponential generating function.",
+      "definitions": "The two expressions are the factorial times the degree-n coefficient and the natural recurrence value at row zero and column n−1 cast to ℚ.",
+      "dependencies": "The proof uses the equality of the two recurrence definitions and the upstream theorem egf_coeff_eq_f with the same index and lower bound.",
+      "hypotheses": "The antecedents require the normalized source equation for A and the positive-index condition, with three defining recurrence clauses fixed globally.",
+      "nonvacuity": "The fixed theorem original_exists_unique produces the series and identifies every admitted A with the one in egf_coeff_eq_f.",
+      "quantifiers": "For every rational formal solution A and every natural n with 1 ≤ n, the target asserts the coefficient identity.",
+      "scope_and_credit": "Kurkov posed the conjecture on 26 October 2024. Trureturing supplies the subsequent formal proof for the entire stated range.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9ba891e492cd178ffb474af189af3c2def0744f80b4f749b599dba638f7b5d33",
+  "repository": "lean4human/L4H-20261210-155533-8F10-kurkov-a338193-egf-coefficient-recurrence",
+  "reviewer_operation": "site-review-O5RtHL9MYeeUaeX1kEynhHogEGV_UqzWQDqN1vGC1AM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven clauses cover the OEIS generating-function equation, the identification of exponential coefficients, the zero coefficient, all three clauses defining the recurrence, and the equality at every positive index. The frozen English and Chinese publication statements carry the same mathematical content. Trureturing’s fixed existence and uniqueness theorem identifies every Lean-admissible series with the series in the fixed coefficient theorem, so the formalization preserves the full question and its scope.",
+  "source_digest": "d51722d977115fc6ac78da6e7c7a617a9ad4cb389bbfb83d53ea2af2c6641591",
+  "target_id": "proposition"
+}
