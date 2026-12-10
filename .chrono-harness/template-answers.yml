@@ -43,7 +43,7 @@ portable_guides: false
 project_guide: ''
 publisher_workflow: Release
 release_plan: {}
-repository: "the-omega-institute/lean4human-prover-template"
+repository: "lean4human/L4H-20261210-155533-8F10-kurkov-a338193-egf-coefficient-recurrence"
 required_check: Check
 roadmap_actions_lock: false
 strict_host_adapters: {}
