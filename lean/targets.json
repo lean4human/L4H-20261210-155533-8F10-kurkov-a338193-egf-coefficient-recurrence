@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-155533-8F10-kurkov-a338193-egf-coefficient-recurrence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Write $a(n)=n![x^n]A(x)$ for the coefficients of the exponential generating function in OEIS A338193, so $a(0)=1$. Kurkov conjectured that for every integer $n\\ge 1$,\n$$\na(n)=f(0,n-1),\n$$\nwhere $A$ and the two-index recurrence $f$ are specified below.",
+          "title": "Kurkov’s conjecture on the exponential generating function coefficients of OEIS A338193",
+          "value": "The identity recovers the factorial-scaled coefficients of the formally defined generating function from a recurrence in natural numbers and establishes their integrality in every degree."
+        },
+        "zh": {
+          "statement": "设 $a(n)=n![x^n]A(x)$ 为 OEIS A338193 的指数生成函数系数，因此 $a(0)=1$。Kurkov 猜想，对每个整数 $n\\ge 1$，都有\n$$\na(n)=f(0,n-1),\n$$\n其中 $A$ 和双下标递推函数 $f$ 由下述条件给出。",
+          "title": "Kurkov 关于 OEIS A338193 指数生成函数系数的猜想",
+          "value": "该恒等式用自然数递推给出形式积分方程所定义的生成函数系数，并确立每一阶系数经阶乘归一化后的整数性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mikhail Kurkov"
+        ],
+        "locator": "OEIS A338193, entry heading and FORMULA, Kurkov’s conjecture dated 26 October 2024.",
+        "path": "README.md",
+        "prior_credit": "Vaclav Kotesovec authored the OEIS entry defining the generating function. Mikhail Kurkov proposed the recurrence identity on 26 October 2024. Trureturing proves the full identity in SchroderIntegralEGF.egf_coeff_eq_f and the uniqueness of the normalized formal series in original_exists_unique.",
+        "revision": "f25214f97b01ed5b95a3c159894dc9b33a869114",
+        "sha256": "d51722d977115fc6ac78da6e7c7a617a9ad4cb389bbfb83d53ea2af2c6641591"
+      },
+      "state": "preparing",
+      "target_digest": "91dc8d76b3cd57c70f8577b97c2313e1ba5526873ad9036587a63ef7019c632e"
+    }
+  }
 }
